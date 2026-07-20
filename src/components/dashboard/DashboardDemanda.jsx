@@ -34,7 +34,7 @@ export default function DashboardDemanda({
 
       <div
         id="dashboard-demanda"
-        className="w-[1450px] mx-auto bg-[#EEF2F7] rounded-[40px] overflow-hidden shadow-2xl"
+       className="w-[1200px] mx-auto bg-[#EEF2F7] rounded-[40px] overflow-hidden shadow-2xl"
       >
 
         {/* Cabeçalho */}
@@ -109,9 +109,9 @@ export default function DashboardDemanda({
 
         <div className="px-8 py-8">
 
-          <div className="bg-white rounded-[30px] shadow-xl p-8">
+          <div className="bg-white rounded-[30px] shadow-xl p-8 min-h-[520px]">
 
-            <h2 className="text-4xl font-black text-[#062B63] mb-8">
+            <h2 className="text-3xl font-black text-[#062B63] mb-8">
 
               📍 DESTINOS POR RESPONSÁVEL
 
@@ -160,7 +160,7 @@ export default function DashboardDemanda({
 
                         <p className="text-white/90 text-lg">
 
-                          {resp.quantidade} Rotas
+                        
 
                         </p>
 
@@ -219,9 +219,9 @@ export default function DashboardDemanda({
 
         <div className="px-8 pb-8">
 
-          <div className="bg-white rounded-[30px] shadow-xl p-8">
+          <div className="bg-white rounded-[30px] shadow-xl p-8 min-h-[520px]">
 
-            <h2 className="text-4xl font-black text-[#062B63] mb-8">
+            <h2 className="text-3xl font-black text-[#062B63] mb-8">
 
               RESUMO GERAL
 

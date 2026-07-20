@@ -26,12 +26,16 @@ export async function lerPlanilhaPeriodo(
 
     const sheet = workbook.Sheets[nomeAba];
 
-    const linhas = XLSX.utils.sheet_to_json(sheet, {
-      header: 1,
-      defval: "",
-    });
+   const linhas = XLSX.utils.sheet_to_json(sheet, {
+  header: 1,
+  defval: "",
+});
 
-    rotas.push(...lerRotasDaAba(linhas));
+
+    const rotasAba = lerRotasDaAba(linhas);
+
+
+rotas.push(...rotasAba);
 
   }
 

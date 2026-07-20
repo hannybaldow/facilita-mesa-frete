@@ -77,9 +77,9 @@ export default function RelatorioBase({
 
                 </div>
 
-                <div className="text-center py-6">
+                <div className="text-center py-4">
 
-                  <div className="text-[90px] leading-none font-black text-[#062B63]">
+                  <div className="text-[130px] leading-none font-black text-[#062B63]">
 
                     {resp.quantidade}
 

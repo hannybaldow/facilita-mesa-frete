@@ -33,9 +33,18 @@ const ontem =
     ? historico[historico.length - 1].registros
     : [];
 
-      const resultado = compararCadastros(ontem, hoje);
+      const comparacao = compararCadastros(ontem, hoje);
 
-      resultado.data = cadastro.data;
+const resultado = {
+  ...cadastro,
+
+  novos: comparacao.novos,
+  alterados: comparacao.alterados,
+
+  reprovados: cadastro.reprovados,
+  status: cadastro.status,
+  total: cadastro.total,
+};
 
      const indice = historico.findIndex(
   item => item.data === cadastro.data

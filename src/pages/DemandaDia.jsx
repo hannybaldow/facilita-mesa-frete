@@ -153,7 +153,7 @@ if (!existe) {
 
         <div className="bg-white rounded-3xl border-2 border-dashed border-gray-300 shadow-xl p-20 text-center">
 
-          <div className="text-7xl mb-5">
+          <div className="text-5xl mb-5">
             📄
           </div>
 

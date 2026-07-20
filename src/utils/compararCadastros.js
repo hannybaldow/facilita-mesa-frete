@@ -13,9 +13,6 @@ export function compararCadastros(ontem, hoje) {
 
   const novos = [];
   const alterados = [];
-  const reprovados = [];
-
-  // Novos e Alterados
 
   hoje.forEach((item) => {
 
@@ -39,27 +36,32 @@ export function compararCadastros(ontem, hoje) {
 
       });
 
-      if (
-        item.status &&
-        item.status.toUpperCase().includes("REPROV")
-      ) {
-
-        reprovados.push({
-
-          cpf: item.cpf,
-          motorista: item.motorista,
-          statusAnterior: antigo.status,
-          statusAtual: item.status,
-
-        });
-
-      }
-
     }
 
   });
 
-  // Contagem dos Status
+  // TODOS os reprovados da planilha atual
+  const reprovados = hoje
+    .filter(item =>
+      String(item.status)
+        .trim()
+        .toUpperCase()
+        .includes("REPROV")
+    )
+    .map(item => {
+
+      const antigo = mapaOntem[item.cpf];
+
+      return {
+
+        cpf: item.cpf,
+        motorista: item.motorista,
+        statusAnterior: antigo ? antigo.status : "-",
+        statusAtual: item.status,
+
+      };
+
+    });
 
   const statusOntem = {};
   const statusHoje = {};
@@ -83,12 +85,10 @@ export function compararCadastros(ontem, hoje) {
   });
 
   const nomesStatus = [
-
     ...new Set([
       ...Object.keys(statusOntem),
       ...Object.keys(statusHoje),
     ]),
-
   ];
 
   const status = nomesStatus
@@ -105,11 +105,7 @@ export function compararCadastros(ontem, hoje) {
         (statusOntem[nome] || 0),
 
     }))
-
-    // Remove status zerados
     .filter(item => item.ontem > 0 || item.hoje > 0)
-
-    // Ordena pelo maior número de hoje
     .sort((a, b) => b.hoje - a.hoje);
 
   return {

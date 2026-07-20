@@ -38,34 +38,37 @@ export default function DemandaSemana() {
           info: `${resultado.totalRotas} rotas`,
         })
       );
-      const historico = JSON.parse(
+    
+const historico = JSON.parse(
   localStorage.getItem("historicoDemandaPeriodo") || "[]"
 );
 
 historico.push({
-
   periodo: resultado.periodo,
-
   totalRotas: resultado.totalRotas,
-
 });
 
-localStorage.
+localStorage.setItem(
+  "historicoDemandaPeriodo",
+  JSON.stringify(historico)
+);
 
-      console.log(resultado);
+console.log(resultado);
 
-      setResumo(resultado);
+setResumo(resultado);
 
-    } catch (erro) {
+} catch (erro) {
 
-      console.error(erro);
-      alert("Erro ao ler a planilha.");
+  console.error(erro);
 
-    }
+  alert(erro.message);
 
-    setCarregando(false);
+}
 
-  }
+setCarregando(false);
+
+}
+   
 
   async function baixarPNG() {
 
@@ -208,4 +211,4 @@ localStorage.
 
   );
 
-} 
+}
